@@ -1,0 +1,17 @@
+##User Manual
+
+- [[Installation]]
+- [[Setting up a new printer]]
+- [[Using the printer]]
+- [[Upgrading]] to a new Franklin version
+
+##Information for Developers
+
+- [[Interfacing]] Franklin from a program
+- [[API]] description
+
+###Franklin's code
+- [[Overview]]
+- [[Firmware]]
+- [[Printer Manager]]
+- [[Main server]]
