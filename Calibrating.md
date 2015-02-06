@@ -1,0 +1,30 @@
+The main idea when calibrating is to instruct the printer to go to a certain position which can be confirmed and then change the settings until it physically is at that position.
+
+# Assumptions
+* All guide rods are parallel.  This direction is considered vertical in this document, regardless of whether it physically is.
+* The bed is flat and horizontal.  If your machine has adjustments for the bed tilt, you can use a spirit level to make it horizontal (after using it to make the guide rods really vertical).
+* Tie rods are pairs of equal length.  It's even better if all of them are equal length, but differences in the lengths of the pairs cannot be compensated for.
+
+# Individual limit switches
+1. If the tool position is not at 0,0,0, move it there.
+1. Set Angle to 0 if it wasn't.
+1. Increase the "Switch Pos" of all motors until the nozzle touches the bed.
+1. Move the nozzle to Z=30 mm.
+1. Increase Y until one of the tie rod pairs is vertical.  If it doesn't reach, increase the Radius of all motors (increase it in small steps, it may make the machine move unpredictably).
+1. Move back to Z=0 if possible; if not, decrease the Switch Pos of the W (Z) motor and retry.
+1. Increase the Switch Pos of W until the nozzle touches the bed.
+1. Move up a large amount (100 mm).
+1. Set the Angle to 120.  The nozzle will move to a different apex, but it will not move in a straight line; this is why you needed to move the nozzle up, otherwise it would have crashed through the bed.
+1. Move the nozzle back down and adjust the Switch Pos like you did the first one.
+1. Move the nozzle back up, set the Angle to -120 and adjust the switch position of the third motor.
+
+# Radius
+1. Move the nozzle to the center of the bed.
+1. At Z=0, make sure the nozzle is touching the bed by adjusting all Switch Positions at once.
+1. Move the nozzle to something near Y=radius-rodlength.  This is a negative number.  Watch out that you don't crash through the bed; if you would, increase the radius so the nozzle lifts up.
+1. Adjust the radius of all motors until the nozzle touches the bed.
+1. As with the previous setup, lift the nozzle and change the Angle to move to a different Apex.
+1. For the other two radii, don't change all at once, but only the value for the apex that is furthest from the effector.
+
+# Done
+If very large changes were required, repeat the entire process to improve it.
