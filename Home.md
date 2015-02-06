@@ -1,8 +1,9 @@
 ##User Manual
 
 - [[Installation]]
-- [[Setting up a new printer]]
-- [[Using the printer]]
+- [[Setting up]] a new printer
+- [[Calibrating]] a printer
+- [[Using]] the printer
 - [[Upgrading]] to a new Franklin version
 
 ##Information for Developers
