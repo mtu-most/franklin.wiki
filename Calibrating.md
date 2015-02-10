@@ -1,5 +1,7 @@
 The main idea when calibrating is to instruct the printer to go to a certain position which can be confirmed and then change the settings until it physically is at that position.
 
+This page is about calibrating a Delta printer.  Calibrating a Cartesian printer is easy, but not explained  here.
+
 # Assumptions
 * All guide rods are parallel.  This direction is considered vertical in this document, regardless of whether it physically is.
 * The bed is flat and horizontal.  If your machine has adjustments for the bed tilt, you can use a spirit level to make it horizontal (after using it to make the guide rods really vertical).
@@ -7,7 +9,7 @@ The main idea when calibrating is to instruct the printer to go to a certain pos
 
 # Individual limit switches
 1. If the tool position is not at 0,0,0, move it there.
-1. Set Angle to 0 if it wasn't.
+1. Set Angle to 0 if it wasn't.  Note: this is the Angle in the settings of the Delta printer, not the Angle of the Target position at the bottom of the page.
 1. Increase the "Switch Pos" of all motors until the nozzle touches the bed.
 1. Move the nozzle to Z=30 mm.
 1. Increase Y until one of the tie rod pairs is vertical.  If it doesn't reach, increase the Radius of all motors (increase it in small steps, it may make the machine move unpredictably).
