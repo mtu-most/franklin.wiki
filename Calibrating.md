@@ -7,6 +7,11 @@ This page is about calibrating a Delta printer.  Calibrating a Cartesian printer
 * The bed is flat and horizontal.  If your machine has adjustments for the bed tilt, you can use a spirit level to make it horizontal (after using it to make the guide rods really vertical).
 * Tie rods are pairs of equal length.  It's even better if all of them are equal length, but differences in the lengths of the pairs cannot be compensated for.
 
+# Notes
+* Changes to some settings can be almost compensated by changes to a combination of other settings.  Don't change values to numbers which cannot be correct.
+* If your machine is properly constructed, the radii should differ very little from each other.
+* Limit switch positions may usually differ more.
+
 # Individual limit switches
 1. If the tool position is not at 0,0,0, move it there.
 1. Set Angle to 0 if it wasn't.  Note: this is the Angle in the settings of the Delta printer, not the Angle of the Target position at the bottom of the page.
