@@ -8,14 +8,32 @@ The first thing you should do is name your printer profile.  Profiles are an eas
 
 If you have an ini file for your controller, upload it.  It will set all the pins to their correct values.  If you have an ini file from a similar printer, upload that.  It will copy the configuration so you can work from there.
 
+# General interface notes
+Most settings are in tables.  For every table, some information on the meaning of fields is shown when hovering the pointer over the title of the column.
+
+Most settings are numbers.  Every number has an entry to enter a new value.  Next to the entry is the current value.  When the current value is changed by any browser connected to the server, it will automatically update in all others.  Note that the nozzle position does not update on move, but only when an action is performed with it.  The target position is local to the browser and not shared with other browsers.
+
+There are several ways to change the value of a numerical setting:
+* Entering a number and pressing enter sets the value to that number.
+* If no number is entered, 0 is used.
+* If an invalid number is entered, NaN is used.  This is a valid value for some fields (for example, a temperature of NaN means ''never turn the heater on'' and a park position of NaN means ''don't move over this axis''.
+* Several settings allow a value of Infinity, which is written like that (including the capital).
+* If a number is prefixed with a + sign, the value is added to the current value.
+* To subtract, prefix the + sign to a negative number, as in +-30.
+* Pressing up or down arrows will change the value by 1.  I.e. it is equivalent to using +1 and +-1.
+* Pressing page up or page down will similarly change the value by 10.
+* Holding shift while pressing those keys will change the value by .1 for arrows and 1 for page up and page down.
+* Changing the value of an entry in a red bar is equivalent to changing the value of all the above fields in turn.
+* When changing a value (as opposed to setting it) in a red bar, every value is changed relative to its old value, preserving differences.
+
 # Explanation of the settings
-* Timeout: after this time, the printer will shut down.  Note that recovery from shutdown is not working yet.
+* Timeout: after this time, the printer will shut down.  Note that recovery from shutdown is not working yet.  Set to 0 to disable the timeout.
 * Max Probe Distance: When probing, use approximately this distance between probe points.
 * Probe Safe Retract Distance: When probing, retract this distance from the surface before moving to the next point.
 * ID of Bed Temp: If you have a heated bed, connect it to the first non-extruder temp.  Enter the value here.  If you don't have a heated bed, enter 255.
 * Number of spaces.  Space 0 is the tool position.  Space 1 is the extruder(s).  Spaces higher than 1 cannot be controlled through G-code, but only from the API.  If you have no extruder, set this to 1.  Otherwise set it to 2.
 * Temps: Number of controlled temperatures.  Normally, this is the number of extruders, plus one if you have a heated bed.
-* Gpios: Number of general purpose output pins (inputs are only supported though the API).  If you have a fan that you don't want to use as an extruder cooler, make it a Gpio.  If you have a different output, create but don't use number 0, because it will be triggered by the Fan commands from G-code.
+* Gpios: Number of general purpose output pins (inputs are only supported though the API).  If you have a fan that you don't want to use as an extruder cooler, make it a Gpio.  If you have a different output, create but don't use number 0, because that will be triggered by the Fan commands from G-code.
 * Space Name: Choose a name for each space, such as "Position" and "Extruders".
 * Space Type: The type of hardware.  For extruders, use "Cartesian"; the "Extruder" type is broken.
 * Space Max Deviation: Moves cut corners by this much to avoid slowdowns while limiting acceleration.
@@ -23,7 +41,7 @@ If you have an ini file for your controller, upload it.  It will set all the pin
 * Delta min/max axis distance: Limit the distance that the tool is allowed to be from any of the carriages.  Normally this is 0 (for allowing vertical rods) and Infinity.
 * Delta Rod Length: measure this accurately and use tie rods of as equal length as possible on every apex.
 * Delta Radius: Horizontal distance of the tie rod when the tool is in the center.  Guess this; it is calibrated later.
-* Delta Angle: If this is 0, the third motor is at the back wall.  If the printer is physically rotated, use this to rotate the coordinate system to match the setup.
+* Delta Angle: If this is 0, the third motor is at the back wall.  If the printer is physically rotated, use this to rotate the coordinate system to match the setup.  During setup, this can also be used to rotate the coordinate system of the printer so it is easier to position the nozzle properly.
 * Axes Name: Name your axes X, Y, Z and E (or E0, E1).
 * Axes Park pos: position of the tool when requested to park.
 * Axes Park Order: If these numbers are different, some axes park first, then others.  For example, it may first park Z to take it up, then X and Y to take it to the side.
@@ -45,8 +63,8 @@ If you have an ini file for your controller, upload it.  It will set all the pin
 * Temp Fan pin: MOSFET that controls the fan that cools the temp.
 * Temp Thermistor pin: Analog pin that reads the temperature.
 * Gpio Pin: The pin that is controlled.
-* Motor Step, Dir, Enable pins: Motor control signals.
-* Motor Min/Max limit pins: Limit switch connections.
+* Motor Step, Dir, Enable pins: Motor control signals.  Note that enable is normally active low, meaning that the ''inverted'' switch needs to be set.
+* Motor Min/Max limit pins: Limit switch connections.  Make sure to set limit switches that are not connected to invalid.
 * Motor Sense pin: switch connection that does not limit the move.  Don't use this.
 
 The remainder of the interface is the regular (non setup) interface, for convenience while calibrating.
