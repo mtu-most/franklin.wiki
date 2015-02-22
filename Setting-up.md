@@ -46,7 +46,7 @@ There are several ways to change the value of a numerical setting:
 * Axes Park pos: position of the tool when requested to park.
 * Axes Park Order: If these numbers are different, some axes park first, then others.  For example, it may first park Z to take it up, then X and Y to take it to the side.
 * Axes Max v: Maximum speed that is attempted along this axis.
-* Axes Min/Max: Limits on the position of the tool.  For delta printers, you probably want to use delta limits.  Set this to high numbers in that case (plus and minus 10 times the tie rod length), except for Z (which you should limit normally).
+* Axes Min/Max: Limits on the position of the tool.  For delta printers, you probably want to use delta limits.  Set this to high numbers in that case (plus and minus 10 times the tie rod length), except for Z (which you should limit normally).  These values must be finite for axes with limit switches.  For extruders, they should be (positive and negative) Infinity.
 * Motor Name: Name your motors.  To match the electronics, you can use X, Y and Z, or to differentiate between coordinates in space and motor settings, you can use U, V and W.
 * Motor Coupling: Motor steps (including microsteps) to move a motor for 1 mm of carriage movement.
 * Motor Microsteps: Microstepping that is used for the motor.  If you don't know, it's probably 16.
