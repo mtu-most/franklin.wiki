@@ -1,14 +1,10 @@
-To install Franklin, you should run Debian.  To create a package from this source, install devscripts and then run
+To install Franklin, you should run Debian.  To create a package from this source, install devscripts and follow the instruction on https://people.debian.org/~wijnen/mypackages.html in the top source directory.  This will probably complain about missing dependencies; install those first.  When it finishes, it creates (among other things) a file with the deb extension in /tmp.  To install that, run
 
-    debuild -uc -us
+    dpkg -i /tmp/*.deb
 
-in the top source directory.  This will probably complain about missing dependencies; install those first.  When it finishes, it creates (among other things) a file with the deb extension in the parent directory.  To install that, run
+Dependencies that are not in the Debian archive are from https://github.com/wijnen/ and are built and installed like this source.  They are:
 
-    dpkg -i the_file.deb
-
-Dependencies that are not in the Debian archive are from https://github.com/wijnen/ and are installed like this source.  They are:
-
- 1. python-xdgbasedir
+ 1. python-fhs
  1. python-network
  1. python-websockets
 
