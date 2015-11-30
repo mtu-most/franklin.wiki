@@ -3,6 +3,7 @@ Copyright law does not restrict using works, only redistribution.  Therefore, as
 If you want to redistribute a modified version of the software, or make it available over the network, please note that you are required to update the link to the source code to point to your modified sources.
 
 Copyright 2015 Michigan Technological University
+
 Author: Bas Wijnen <wijnen@debian.org>
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
