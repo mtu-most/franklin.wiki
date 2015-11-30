@@ -10,6 +10,7 @@
 
 - [[Interfacing]] Franklin from a program
 - [[API]] description
+- [[Legal]]
 
 ###Franklin's code
 - [[Overview]]
