@@ -1,0 +1,5 @@
+Franklin can be controlled from scripts.  The procedure is as follows:
+* Connect with a websocket to the server and port where Franklin is running (the same as the address in the browser, but without https://.
+* Exchange JSON encoded packets with the Franklin.  Every packet is an Array with two elements, the packet type which can be 'call', 'return', or 'error', and another Array which depends on the type.  The first element of the Array is always the message id (for call, this can be null, which means no reply is requested).  For call, the second element is the name of the function to call, the third is an Array of nameless arguments and the third is an Object of named arguments.  Return always has two elements in the Array; the second one is the return value.  Error also has two elements, the second one is the error message.
+* python-websocketd, which is used by Franklin, makes it easy to use a class with member functions to handle this protocol from python or javascript (through rpc.js, which is included with it).
+* In the util directory are some example Python scripts which use the interface.
