@@ -5,6 +5,7 @@
 - [[Calibrating]] a printer
 - [[Using]] the printer
 - [[Upgrading]] to a new Franklin version
+- [[Troubleshooting]]
 
 ##Information for Developers
 
