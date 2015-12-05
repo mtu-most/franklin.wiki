@@ -8,4 +8,4 @@ Most likely you have your max v in the top section of the settings set to Infini
 If you enable limit switches without having them plugged in, they look like they are triggered and the motor will refuse to move in that direction.  Disable the pins where no switch is connected by unchecking the valid box.
 
 - **My problem is not in this list**
-Please open an issue in the tracker on 
+Please open an issue in [the tracker](https://github.com/mtu-most/franklin/issues) 
