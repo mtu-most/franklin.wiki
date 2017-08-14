@@ -1,10 +1,8 @@
-Open a browser and navigate to https://localhost:8000/admin .  If that doesn't load, your installation is broken.
+Open a browser and navigate to https://localhost/franklin/admin .  If that doesn't load, your installation is broken.
 
-If there are any printers connected to your USB ports, they should show up as /dev/ttyUSB* for ftdi chips such as the Melzi, and as /dev/ttyACM* for clones such as the Arduino.  Click on the one that is your printer, then select your hardware and click the upload button.  (Note that you may need to wait for the autodetect process to time out before the upload button works.)  If your hardware does not automatically reset when a connection is made (for example, you have opened that jumper on your Melzi controller), you need to press the reset button on the controller and let it go when you click the upload button.  You may need to try a few times before you get the timing right.
+The interface shows configured machines.  If you don't have one yet, create it by clicking the + tab.  Under setup hardware, choose the port and hardware type of your machine and upload the firmware to it.  This may create another tab with the new machine that is now detected.  You can remove the unconnected machine.
 
-When the upload is successful, the printer is automatically detected (you do not need to press the detect button) and a screen with settings is shown.
-
-The first thing you should do is name your printer profile.  Profiles are an easy way to switch between settings.  At first, you will only want to create one profile and give it the name you like for your printer.  Type the name after the "Save (as)" button, than click that button.  When you want to save changes, you can also click the button without entering a name; in that case it will save over the current profile name.
+The first thing you should do is name your machine and your profile.  Profiles are an easy way to switch between settings.  At first, you will only want to create one profile.  Type the name after the "Save (as)" button, than click that button.  When you want to save changes, you can also click the button without entering a name; in that case it will save over the current profile name.
 
 If you have an ini file for your controller, upload it.  It will set all the pins to their correct values.  If you have an ini file from a similar printer, upload that.  It will copy the configuration so you can work from there.
 
@@ -13,7 +11,7 @@ You can right click on the export link and save it to disk so you have a copy of
 # General interface notes
 Most settings are in tables.  For every table, some information on the meaning of fields is shown when hovering the pointer over the title of the column.
 
-Most settings are numbers.  Every number has an entry to enter a new value.  Next to the entry is the current value.  When the current value is changed by any browser connected to the server, it will automatically update in all others as well.  The target angle is local to the browser and not shared with other browsers.
+Most settings are numbers.  Every number has an entry to enter a new value.  Next to the entry is the current value.  When the current value is changed by any browser connected to the server, it will automatically update in all others as well.
 
 There are several ways to change the value of a numerical setting:
 * Entering a number and pressing enter sets the value to that number.
